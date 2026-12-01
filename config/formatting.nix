@@ -98,10 +98,6 @@ in
           javascriptreact = [ "prettier" ];
           json = [ "prettier" ];
           markdown = [ "prettier" ];
-          python = [
-            "isort"
-            "ruff_format"
-          ];
           # rust = [ "rustfmt" ];
           sh = [ "shfmt" ];
           text = [ "par" ];
@@ -115,6 +111,12 @@ in
             "prettier"
           ];
         }
+        // (optionalAttrs ls.python.enable {
+          python = [
+            "ruff_organize_imports"
+            "ruff_format"
+          ];
+        })
         // (optionalAttrs ls.lua.enable {
           lua = [ "stylua" ];
         })
@@ -147,10 +149,6 @@ in
             command = "${lib.getExe' pkgs.gotools "goimports"}";
           };
 
-          isort = {
-            command = "${lib.getExe pkgs.isort}";
-          };
-
           par = {
             command = "${lib.getExe pkgs.par}";
             args = [ "80" ];
@@ -165,10 +163,6 @@ in
             command = "${lib.getExe pkgs.prettierd}";
           };
 
-          ruff = {
-            command = "${lib.getExe pkgs.ruff}";
-          };
-
           rustfmt = {
             command = "${lib.getExe pkgs.rustfmt}";
           };
@@ -177,6 +171,14 @@ in
             command = "${lib.getExe pkgs.shfmt}";
           };
         }
+        // (optionalAttrs ls.python.enable {
+          ruff_format = {
+            command = "${lib.getExe pkgs.ruff}";
+          };
+          ruff_organize_imports = {
+            command = "${lib.getExe pkgs.ruff}";
+          };
+        })
         // (optionalAttrs ls.lua.enable {
           stylua = {
             command = "${lib.getExe pkgs.stylua}";

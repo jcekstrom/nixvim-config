@@ -143,10 +143,21 @@ in
         };
       };
 
-      ruff = {
+      pyrefly = mkIf ls.python.enable {
+        enable = true;
+      };
+
+      ruff = mkIf ls.python.enable {
         enable = true;
         config = {
           filetypes = [ "python" ];
+          on_attach.__raw = # lua
+            ''
+              function(client, _)
+                -- Defer hover to pyrefly so hover info is not duplicated
+                client.server_capabilities.hoverProvider = false
+              end
+            '';
         };
       };
       # rust-analyzer is managed by plugins.rustaceanvim below

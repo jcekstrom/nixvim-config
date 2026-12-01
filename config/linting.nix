@@ -17,7 +17,6 @@ in
       golangci-lint
       #nodePackages.jsonlint # TODO: Find replacment
       markdownlint-cli
-      ruff
       shellcheck
       yamllint
     ]
@@ -35,8 +34,7 @@ in
         javascriptreact = [ "eslint_d" ];
         # json = [ "jsonlint" ];
         markdown = [ "markdownlint" ];
-
-        python = [ "ruff" ];
+        # Python linting and typechecking are handled via LSP (ruff + pyrefly) in interpreting.nix
         sh = [ "shellcheck" ];
         typescript = [ "eslint_d" ];
         typescriptreact = [ "eslint_d" ];
