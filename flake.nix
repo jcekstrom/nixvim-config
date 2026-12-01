@@ -2,8 +2,11 @@
   description = "A cross-platform NixVim flake with package, dev-shell, and Docker image outputs";
 
   inputs = {
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixvim = {
+      url = "github:nix-community/nixvim/nixos-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
   };
 
@@ -77,7 +80,7 @@
             module = config;
           };
 
-          isLinux = pkgs.stdenv.isLinux;
+          isLinux = pkgs.stdenv.hostPlatform.isLinux;
         in
           {
             default = nvim;
@@ -85,7 +88,7 @@
         // pkgs.lib.optionalAttrs isLinux {
           dockerImage = pkgs.dockerTools.buildImage {
             name = "nixvim-dev-container";
-            tag = "v26.05";
+            tag = "v26.11";
             copyToRoot = pkgs.buildEnv {
               name = "nixvim-docker-root";
               paths = [
@@ -120,7 +123,7 @@
         in
           {
           default = pkgs.mkShell {
-            name = "Nixvim 26.05 dev-shell";
+            name = "Nixvim 26.11 dev-shell";
 
             buildInputs = with pkgs; [
               lua-language-server

@@ -7,7 +7,7 @@
 }:
 let
   ls = config.language_support;
-  inherit (lib) mkIf;
+  inherit (lib) optionalAttrs;
 in
 {
   extraPackages = with pkgs; [
@@ -115,10 +115,10 @@ in
             "prettier"
           ];
         }
-        // (mkIf ls.lua.enable {
+        // (optionalAttrs ls.lua.enable {
           lua = [ "stylua" ];
         })
-        // (mkIf ls.nix.enable {
+        // (optionalAttrs ls.nix.enable {
           nix = [ "nixfmt" ];
         });
 
@@ -158,7 +158,7 @@ in
           };
 
           prettier = {
-            command = "${lib.getExe pkgs.nodePackages.prettier}";
+            command = "${lib.getExe pkgs.prettier}";
           };
 
           prettierd = {
@@ -177,7 +177,7 @@ in
             command = "${lib.getExe pkgs.shfmt}";
           };
         }
-        // (mkIf ls.lua.enable {
+        // (optionalAttrs ls.lua.enable {
           stylua = {
             command = "${lib.getExe pkgs.stylua}";
             args = [
@@ -190,7 +190,7 @@ in
             stdin = true;
           };
         })
-        // (mkIf ls.nix.enable {
+        // (optionalAttrs ls.nix.enable {
           nixfmt = {
             command = "${lib.getExe pkgs.nixfmt}";
           };

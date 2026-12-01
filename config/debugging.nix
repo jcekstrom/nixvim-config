@@ -24,7 +24,7 @@ in
     ])
     ++ lib.optionals ls.python.enable ls.python.debugPkgs
     ++ (
-      if pkgs.stdenv.isDarwin then
+      if pkgs.stdenv.hostPlatform.isDarwin then
         [ ]
       else
         [
