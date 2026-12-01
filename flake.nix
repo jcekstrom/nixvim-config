@@ -50,8 +50,6 @@
 
           (final: prev: {
             mbake = unstable.mbake;
-            opencode = unstable.opencode;
-            claude-code = unstable.claude-code;
           })
 
         ]
