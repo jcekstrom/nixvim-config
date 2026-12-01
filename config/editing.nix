@@ -135,7 +135,7 @@
       	end
 
       	local telescope_ok, telescope = pcall(require, "telescope")
-      	if telescope_ok and telescope.extensions.advanced_git_search then
+      	if telescope_ok and rawget(telescope.extensions, "advanced_git_search") then
       		table.insert(keymaps, { "<leader>ga", icon = " ", desc = "advanced search", })
       	end
 

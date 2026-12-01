@@ -295,7 +295,7 @@ in
           }
 
           local function map_telescope_extensions(ext, key, action, prompt, desc, icon)
-          	if telescope.extensions[ext] then
+          	if rawget(telescope.extensions, ext) then
           		vim.keymap.set("n", key, function()
           			telescope.extensions[ext][action]({ prompt_title = prompt })
           		end, { desc = desc })
@@ -313,7 +313,7 @@ in
           end
 
           -- Conditionally map telescope dap extension keys (already loaded via enabledExtensions)
-          if telescope.extensions.dap then
+          if rawget(telescope.extensions, "dap") then
           	if wk_available then
           		wk.add({
           			{ "<leader>se", group = "debugging search", icon = " " },

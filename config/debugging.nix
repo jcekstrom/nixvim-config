@@ -314,7 +314,7 @@ in
       		local telescope = require("telescope")
       		local telescope_help = 'Keymaps <C-/> (Insert) or ? (Normal)';
 
-      		if telescope.extensions.dap then
+      		if rawget(telescope.extensions, "dap") then
       			-- Unconditional searching group map
       			if wk_available then
       				wk.add({
