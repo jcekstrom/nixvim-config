@@ -21,8 +21,7 @@ in
       shellcheck
       yamllint
     ]
-    ++ lib.optionals ls.lua.enable [ pkgs.luajitPackages.luacheck ]
-    ++ lib.optionals ls.lua.enable [ pkgs.nixpkgs-fmt ];
+    ++ lib.optionals ls.lua.enable [ pkgs.luajitPackages.luacheck ];
 
   plugins = {
     lint = {
@@ -35,7 +34,7 @@ in
         javascript = [ "eslint_d" ];
         javascriptreact = [ "eslint_d" ];
         # json = [ "jsonlint" ];
-        markdownlint = [ "markdownlint" ];
+        markdown = [ "markdownlint" ];
 
         python = [ "ruff" ];
         sh = [ "shellcheck" ];

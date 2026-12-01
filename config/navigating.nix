@@ -2,15 +2,9 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 {
-
-  extraPackages = with pkgs; [
-    fd
-  ];
-
   plugins = {
     oil.enable = true;
     nvim-tree.enable = true;
@@ -237,7 +231,7 @@
         };
       }
       {
-        key = "<C-s";
+        key = "<C-s>";
         mode = "c";
         action.__raw = # lua
           ''

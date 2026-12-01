@@ -15,11 +15,9 @@ in
       bashdb
       delve
       libgcc
-      go
       lldb
       vscode-extensions.vadimcn.vscode-lldb
       llvmPackages.bintools-unwrapped
-      python314
       vscode-js-debug
     ])
     ++ lib.optionals ls.python.enable ls.python.debugPkgs
@@ -34,7 +32,6 @@ in
     ); # gdb and rr not supported on Darwin
 
   extraPlugins = [
-    pkgs.vimPlugins.nvim-nio 
     pkgs.vimPlugins.nvim-dap-vscode-js
   ];
 
@@ -85,12 +82,12 @@ in
         };
       }
       {
-        key = "<leader>de";
+        key = "<leader>dt";
         mode = "n";
         action = "<cmd>lua require'dap'.terminate()<CR>";
         options = {
           silent = true;
-          desc = "log point message";
+          desc = "terminate debugging";
         };
       }
       {
@@ -171,7 +168,7 @@ in
         action = "<cmd>lua require'dap'.run_to_cursor()<CR>";
         options = {
           silent = true;
-          desc = "step out (F12)";
+          desc = "run to cursor";
         };
       }
     ])
@@ -312,12 +309,12 @@ in
       			args = {},
       		},
       	}
-      	-- Conditionally map telescope dap extension keys					
+      	-- Conditionally map telescope dap extension keys (already loaded by telescope.enabledExtensions)
       	if pcall(require, "telescope") then
       		local telescope = require("telescope")
       		local telescope_help = 'Keymaps <C-/> (Insert) or ? (Normal)';
 
-      		if pcall(telescope.load_extension, "dap") then
+      		if telescope.extensions.dap then
       			-- Unconditional searching group map
       			if wk_available then
       				wk.add({

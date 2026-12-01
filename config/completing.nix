@@ -75,6 +75,5 @@ in
         '';
     };
     vim-dadbod-completion.enable = config.plugins.vim-dadbod.enable; # Dependency
-    vim-dadbod-ui.enable = config.plugins.vim-dadbod.enable; # Dependency
   };
 }

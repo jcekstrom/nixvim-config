@@ -3,18 +3,6 @@
 {
   extraPackages = with pkgs; [ jetbrains-mono ];
 
-  extraPlugins = [
-    (pkgs.vimUtils.buildVimPlugin {
-      name = "nix-prefetch.nvim";
-      src = pkgs.fetchFromGitHub {
-        owner = "folke";
-        repo = "drop.nvim";
-        rev = "f27c147af59c41712dd3d513cb03f4fae7aec46d";
-        hash = "sha256-rIOivAUJ328nWnckCnwv+pNdxZUmBZJterxh1kjXm70=";
-      };
-    })
-  ];
-
   colorschemes.tokyonight = {
     enable = true;
     settings = {
@@ -66,12 +54,47 @@
           theme = "onedark";
           globalstatus = true;
         };
+        sections = {
+          lualine_x = [
+            {
+              __unkeyed-1.__raw = # lua
+                ''
+                  function()
+                    local mode = vim.fn.mode()
+                    if mode == "n" then
+                      return "<Space> for Keymaps"
+                    elseif mode == "i" or mode == "c" or mode == "R" or mode == "v" or mode == "V" or mode == "\22" then
+                      return "<Ctrl /> for Keymaps"
+                    else
+                      return ""
+                    end
+                  end
+                '';
+              color = {
+                fg = "#7aa2f7";
+              };
+            }
+            {
+              __unkeyed-1.__raw = "require('noice').api.statusline.mode.get";
+              cond.__raw = "require('noice').api.statusline.mode.has";
+              color = {
+                fg = "#ff9e64";
+              };
+            }
+          ];
+        };
       };
     };
 
     noice = {
       enable = true;
       settings = {
+        lsp = {
+          override = {
+            "vim.lsp.util.convert_input_to_markdown_lines" = true;
+            "vim.lsp.util.stylize_markdown" = true;
+          };
+        };
         presets = {
           bottom_search = true;
         };
@@ -120,8 +143,8 @@
           	require("noice").cmd("dismiss")
           end
 
+          local noice_paused = false
           local toggle_noice = function()
-          	local noice_paused = false
           	if noice_paused then
           		vim.notify("Resuming Noice notifications")
           		require("noice").enable()
@@ -179,42 +202,6 @@
           		},
           	})
           end
-
-          -- Noice recommended config
-          require("noice").setup({
-          	lsp = {
-          		override = {
-          			["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-          			["vim.lsp.util.stylize_markdown"] = true,
-          		},
-          	},
-          })
-          -- Show @recording in the statusline
-          -- see: https://github.com/folke/noice.nvim/wiki/Configuration-Recipes#show-recording-messages
-          require("lualine").setup({
-          	sections = {
-          		lualine_x = {
-          			{
-          				function()
-          					local mode = vim.fn.mode()
-          					if mode == "n" then
-          						return "<Space> for Keymaps"
-          					elseif mode == "i" or mode == "c" or mode == "R" or mode == "v" or mode == "V" or mode == "\22" then
-          						return "<Ctrl /> for Keymaps"
-          					else
-          						return ""
-          					end
-          				end,
-          				color = { fg = "#7aa2f7" },       -- Example: Soft blue color
-          			},
-          			{
-          				require("noice").api.statusline.mode.get,
-          				cond = require("noice").api.statusline.mode.has,
-          				color = { fg = "#ff9e64" },
-          			},
-          		},
-          	},
-          })
         '';
     };
   };

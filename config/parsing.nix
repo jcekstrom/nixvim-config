@@ -265,13 +265,13 @@ in
           swapNext = {
             "<leader>ppi" = "@parameter.inner";
             "<leader>ppo" = "@parameter.outer";
-            "<leader>pfi" = "@function.innter";
+            "<leader>pfi" = "@function.inner";
             "<leader>pfo" = "@function.outer";
           };
           swapPrevious = {
             "<leader>ppI" = "@parameter.inner";
             "<leader>ppO" = "@parameter.outer";
-            "<leader>pfI" = "@function.innter";
+            "<leader>pfI" = "@function.inner";
             "<leader>pfO" = "@function.outer";
           };
         };

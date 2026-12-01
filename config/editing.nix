@@ -134,7 +134,8 @@
       		table.insert(keymaps, { "<leader>gb", icon = " ", desc = "branches", })
       	end
 
-      	if pcall(telescope.load_extension, "advanced_git_search") then
+      	local telescope_ok, telescope = pcall(require, "telescope")
+      	if telescope_ok and telescope.extensions.advanced_git_search then
       		table.insert(keymaps, { "<leader>ga", icon = " ", desc = "advanced search", })
       	end
 

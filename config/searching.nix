@@ -59,7 +59,6 @@ in
       enabledExtensions = [
         "conventional_commits"
         "dap"
-        "live_grep_args"
         "noice"
         "repo"
         "zoxide"
@@ -296,7 +295,7 @@ in
           }
 
           local function map_telescope_extensions(ext, key, action, prompt, desc, icon)
-          	if pcall(telescope.load_extension, ext) then
+          	if telescope.extensions[ext] then
           		vim.keymap.set("n", key, function()
           			telescope.extensions[ext][action]({ prompt_title = prompt })
           		end, { desc = desc })
@@ -313,8 +312,8 @@ in
           	map_telescope_extensions(ext.ext, ext.key, ext.action, ext.prompt, ext.desc, ext.icon)
           end
 
-          -- Conditionally map telescope dap extension keys					
-          if pcall(telescope.load_extension, "dap") then
+          -- Conditionally map telescope dap extension keys (already loaded via enabledExtensions)
+          if telescope.extensions.dap then
           	if wk_available then
           		wk.add({
           			{ "<leader>se", group = "debugging search", icon = " " },
@@ -608,7 +607,7 @@ in
           	end
         '';
       options = {
-        desc = "project files";
+        desc = "current buffer fuzzy find";
       };
     }
     {
@@ -629,8 +628,8 @@ in
       mode = "n";
       action.__raw = # lua
         ''
-          	function() require("telescope.builtin").git_branches({ 
-          		prompt_title = "Git Branches: ${telescope_help}" })
+          	function() require("telescope.builtin").buffers({
+          		prompt_title = "Buffers: ${telescope_help}" })
           	end
         '';
       options = {
@@ -725,7 +724,7 @@ in
           	end
         '';
       options = {
-        desc = "neovim scripts";
+        desc = "document symbols";
       };
     }
     {

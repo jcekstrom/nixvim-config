@@ -34,7 +34,7 @@ let
       km({ "n", "v" }, "<leader>y", "\"+y", { desc = "Yank to System Clipboard" })
       km({ "v" }, "J", ":m '>+1<CR>gv=gv", { desc = "Move Line Down" })
       km({ "v" }, "K", ":m '>-2<CR>gv=gv", { desc = "Move Line Up" })
-      km({ "n" }, "J", "mzJ\`z", { desc = "Grab Next line" })
+      km({ "n" }, "J", "mzJ`z", { desc = "Grab Next line" })
       km({ "x" }, "<leader>p", "\"_dP", { desc = "Preserve Put" })
       km({ "n" }, "Q", "<nop>", { desc = "(disabled)" })
 
@@ -171,7 +171,7 @@ in
           	{ "j", icon = " ", desc = "Down", },
           	{ "<Down>", icon = " ", desc = "Down", },
           	{ "k", icon = " ", desc = "Up", },
-          	{ "<Down>", icon = " ", desc = "Up", },
+          	{ "<Up>", icon = " ", desc = "Up", },
           	{ "<C-h>", icon = " 󰓩 ", desc = "Got to Left Window", },
           	{ "<C-j>", icon = " 󰓩 ", desc = "Got to Lower Window", },
           	{ "<C-k>", icon = " 󰓩 ", desc = "Got to Upper Window", },
@@ -228,17 +228,22 @@ in
           	{ "<leader>cgD", "gD", desc = "Goto Declaration (gD)" },
           	{ "<leader>cgy", "gy", desc = "Goto T[y]pe Definition (gy)" },
           	{ "<leader>cgi", "gi", desc = "Goto Implementation (gi)" },
-          	{ "<leader>cgi", "gr", desc = "References (gr)" },
+          	{ "<leader>cgr", "gr", desc = "References (gr)" },
           })
         '';
     };
     mini = {
       enable = true;
       modules = {
-        icons.enable = true;
-        doc.enable = true;
+        icons = { };
+        doc = { };
         comment = {
-          disable_default_keymaps = true;
+          mappings = {
+            comment = "";
+            comment_line = "";
+            comment_visual = "";
+            textobject = "";
+          };
         };
       };
     };
